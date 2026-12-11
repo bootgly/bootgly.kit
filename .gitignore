@@ -40,6 +40,15 @@ _*.Test.php
 # the tooling writes at its root is machine state. Ignoring the resource dirs
 # whole is what keeps `git status` clean and `git pull` conflict-free.
 
+#- /.agents
+# Ignore kit-root `.agents` link created by `bootgly kit boot` (points to projects/.agents)
+/.agents
+/.agents/
+
+#- Machine-local agent overrides
+*.local.md
+*.override.md
+
 #- /docs
 # Ignore user docs (project specs, notes)
 /docs/

@@ -38,22 +38,27 @@ flags, which are intentionally left out of the user-facing docs.
 ## Building an application — the Bootgly rules
 
 Before you write, review or answer questions about code under `projects/`, read
-the Bootgly rules `kit boot` keeps in `projects/.agents/rules/`, one file per
-section:
+the Bootgly rules `kit boot` keeps in `projects/.agents/rules/` (linked at the
+kit root as `.agents/rules/` and mirrored physically into every booted
+`projects/<Name>/.agents/rules/`), one file per section:
 
-- `projects/.agents/rules/Architecture_principles.md`
-- `projects/.agents/rules/Coding_styles.md`
-- `projects/.agents/rules/Extensibility.md`
-- `projects/.agents/rules/Naming_conventions.md`
-- `projects/.agents/rules/Organizational_structures.md`
-- `projects/.agents/rules/Testing_guidelines.md`
-- `projects/.agents/rules/Workflow_pipelines.md`
+- `.agents/rules/Architecture_principles.md`
+- `.agents/rules/Coding_styles.md`
+- `.agents/rules/Extensibility.md`
+- `.agents/rules/Naming_conventions.md`
+- `.agents/rules/Organizational_structures.md`
+- `.agents/rules/Testing_guidelines.md`
+- `.agents/rules/Workflow_pipelines.md`
 
-Step-by-step recipes — the `bootgly-*` skills — live in `projects/.agents/skills/`.
-Start your agent in the kit root or in `projects/`: inside `projects/<Name>/`,
-most agents stop at the project's own repository and never see these files. If
-`projects/AGENTS.md` is missing, run `php bootgly kit boot --agents` (needed once
-after upgrading from 1.0.3 or earlier).
+Step-by-step recipes — the `bootgly-*` skills — live in `.agents/skills/` (and
+in `projects/.agents/skills/` and every booted `projects/<Name>/.agents/skills/`).
+Start your agent in the kit root, in `projects/`, or inside a booted
+`projects/<Name>/` (`project <Name> boot` verifies `kit boot` is ready and equips
+the project with `AGENTS.md` and `.agents/`). If you open a parent folder above
+the kit, reference `<kit>/AGENTS.md` from that parent folder's own `AGENTS.md`.
+If `.agents/` or `projects/AGENTS.md` is missing, run
+`php bootgly kit boot --agents` (needed once after upgrading from an older
+release).
 
 @projects/AGENTS.md
 
@@ -147,7 +152,7 @@ php bootgly project <Name> start                # boot it — WPI servers daemon
 php bootgly project <Name> stop                 # stop a running server project
 php bootgly project <Name> migrate up           # when the project ships database/migrations
 php bootgly project <Name> seed run             # when the project ships database/seeders
-php bootgly project <Name> boot                 # initialize a project's own resources (today: its git repo)
+php bootgly project <Name> boot                 # initialize a project's own resources (AGENTS.md, .agents/ and git repo)
 cd projects/<Name> && AI_AGENT=1 php ../../bootgly test   # that project's suites (agent output)
 cd projects && AI_AGENT=1 php ../bootgly test             # every registered project, one merged run
 php bootgly test --bootgly|--console|--web      # framework/platform suites (work from anywhere)
@@ -280,10 +285,13 @@ Every resource dir above is gitignored by the kit — tests live PER PROJECT
   pinned submodules; changes belong upstream.
 - Do not hand-edit `projects/Bootgly.projects.php` — the registry is rewritten
   whole by `projects create/import`.
-- Do not edit `projects/AGENTS.md`, `projects/.agents/rules/` or the `bootgly-*`
-  skills — `kit boot` rewrites them. Do not create a `CLAUDE.md` in the kit root
-  or in `projects/` (nor run `/init` there): it stops Claude Code from reading
-  these `AGENTS.md` files.
+- Do not edit `projects/AGENTS.md`, `.agents/rules/` or the `bootgly-*` skills
+  in `.agents/skills/` (at the kit root, in `projects/` or in
+  `projects/<Name>/.agents/`) — `kit boot` rewrites them. Do not let a
+  harness-specific, `*.local.md` or `*.override.md` instruction file (nor
+  `/init`) shadow `AGENTS.md` in the kit root, `projects/` or a project: open
+  any such file by instructing the agent to read and follow `AGENTS.md` in that
+  directory first if it is not already in context.
 - Do not add Composer packages for framework-core concerns (HTTP server,
   autoloading, testing, config, logging): Bootgly ships them natively.
 - Do not install the framework through Composer. The kit delivers it as the
@@ -302,5 +310,4 @@ Every resource dir above is gitignored by the kit — tests live PER PROJECT
 - MCP: docs.bootgly.com ships an MCP server (streamable HTTP) at
   https://docs.bootgly.com/mcp — tools `search_bootgly` and `get_page_bootgly`
   for searching and fetching docs while you build; server card at
-  https://bootgly.com/.well-known/mcp/server-card.json. Claude Code:
-  `claude mcp add --transport http bootgly https://docs.bootgly.com/mcp`
+  https://bootgly.com/.well-known/mcp/server-card.json.
