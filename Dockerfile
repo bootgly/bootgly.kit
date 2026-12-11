@@ -131,6 +131,7 @@ RUN mkdir -p /bootgly/projects \
              /bootgly/storage/cache /bootgly/storage/locks /bootgly/storage/logs \
              /bootgly/storage/pids /bootgly/storage/queues /bootgly/storage/schedule \
              /bootgly/storage/sessions /bootgly/storage/temp /bootgly/storage/tests && \
+    ln -s projects/.agents /bootgly/.agents && \
     chown bootgly:bootgly /bootgly/storage/logs /bootgly/storage/sessions && \
     chmod 0700 /bootgly/storage/sessions
 VOLUME ["/bootgly/projects", "/bootgly/storage"]
