@@ -14,7 +14,7 @@ One kit for both platforms: create **Console** (CLI / TUI) or **Web** projects f
 curl -fsSL https://bootgly.com/install | bash
 ```
 
-The installer checks your environment (git + PHP 8.4+), clones this kit, initializes the Bootgly platform and opens the **project wizard**. Nothing is asked about platforms: both (Console and Web) are set up, and every shipped example is imported as a living guide. The wizard then asks only how you want to start — **use one of the imported projects**, create one **from scratch**, or **import** from a Git remote.
+The installer checks your environment (git + PHP 8.5+), clones this kit, initializes the Bootgly platform and opens the **project wizard**. Nothing is asked about platforms: both (Console and Web) are set up, and every shipped example is imported as a living guide. The wizard then asks only how you want to start — **use one of the imported projects**, create one **from scratch**, or **import** from a Git remote.
 
 Start your project right after:
 

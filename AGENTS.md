@@ -73,7 +73,7 @@ curl -fsSL https://bootgly.com/install | bash -s -- [DIR] [--yes] [--no-wizard]
 | Argument | Effect |
 | --- | --- |
 | `DIR` | Target directory (default `bootgly.kit`) |
-| `--yes` | Fully non-interactive: auto-approves dependency installs (git / PHP 8.4 / extensions via the system package manager), skips the wizard and the global-CLI offer |
+| `--yes` | Fully non-interactive: auto-approves dependency installs (git / PHP 8.5 / extensions via the system package manager), skips the wizard and the global-CLI offer |
 | `--no-wizard` | Skips the project wizard (dependency prompts still ask on a TTY) |
 
 With git/PHP/extensions already present, both flags touch nothing system-wide
@@ -82,8 +82,8 @@ system package manager (often via sudo) ONLY when a dependency is missing; on
 a user's machine, confirm with them before letting it do that (prefer
 `--no-wizard`, which fails fast naming what is missing).
 
-When the default `php` is older than 8.4 but a versioned binary exists
-(`php8.4` on Debian/sury, `php84` on RHEL/Remi and Alpine), the installer
+When the default `php` is older than 8.5 but a versioned binary exists
+(`php8.5` on Debian/sury, `php85` on RHEL/Remi and Alpine), the installer
 detects and uses it, and prints the next steps with that prefix — substitute
 it for `php` in every command in this guide.
 
@@ -193,7 +193,7 @@ Requirements:
   The scaffold writes `debian`; change it to the service account that owns the
   writable runtime state, while the executable deployment remains root-controlled.
 - The domain must resolve to this host and `:80` must be reachable by the CA.
-- Certificates and account keys live under `storage/security/tls/`.
+- Certificates and account keys live under `projects/<Name>/storage/security/tls/`.
 
 Flow: boot with `staging: true`, confirm the staging certificate is issued, stop,
 flip to `staging: false`, start again. Changing `domains` or `staging` derives a
