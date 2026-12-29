@@ -2,7 +2,7 @@
 # ============================================================================
 # Bootgly PHP Framework — multi-stage image
 #
-#   base   → PHP 8.5 + required/recommended extensions + opcache/JIT tuning
+#   base   → PHP 8.6 + required/recommended extensions + opcache/JIT tuning
 #   kit    → base + the kit itself (framework + Console + Web + the kit entry).
 #            This is what a user installs: run servers, deploy, build on it.
 #
@@ -24,8 +24,8 @@
 # ref — uncommitted work is not what lands in the image.
 # ============================================================================
 
-ARG PHP_IMAGE=php:8.5-cli-bookworm
-ARG BOOTGLY_VERSION=1.5.9
+ARG PHP_IMAGE=php:8.6-nts-bookworm
+ARG BOOTGLY_VERSION=1.6.0-rc.1
 ARG BOOTGLY_FRAMEWORK_SHA=unknown
 ARG BOOTGLY_FRAMEWORK_DIRTY=unknown
 ARG BOOTGLY_FRAMEWORK_TRACKED_DIFF_SHA256=unknown
@@ -96,6 +96,14 @@ RUN set -eux; \
 # ! opcache + JIT tuning (wins over defaults via conf.d/zz-*) — it ships with
 #   the framework, so it is installed from the clone, not from a build context
 RUN cp /bootgly/Bootgly/@/__php__/zz-bootgly.ini /usr/local/etc/php/conf.d/zz-bootgly.ini
+# ! The JIT on where it is safe: PHP 8.6 and later (that file says why). An ini
+#   file cannot ask for the version; this one is read after it, and wins
+RUN set -eu; \
+    VERSION="$(php -r 'echo PHP_VERSION_ID;')"; \
+    case "$VERSION" in ''|*[!0-9]*) echo "Not a PHP version: $VERSION" >&2; exit 1;; esac; \
+    if [ "$VERSION" -ge 80600 ]; then \
+      echo 'opcache.jit=1054' > /usr/local/etc/php/conf.d/zz-bootgly.jit.ini; \
+    fi
 # The runtime identity: the image runs as root (privileged ports, Auto-TLS) and the
 # servers demote their workers to this account — the scaffold names it, and a root
 # launch with no `user:` configured takes it by default.
