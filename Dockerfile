@@ -25,7 +25,7 @@
 # ============================================================================
 
 ARG PHP_IMAGE=php:8.6-nts-bookworm
-ARG BOOTGLY_VERSION=1.6.0
+ARG BOOTGLY_VERSION=1.7.0-rc.2
 ARG BOOTGLY_FRAMEWORK_SHA=unknown
 ARG BOOTGLY_FRAMEWORK_DIRTY=unknown
 ARG BOOTGLY_FRAMEWORK_TRACKED_DIFF_SHA256=unknown
@@ -102,7 +102,7 @@ RUN set -eu; \
     VERSION="$(php -r 'echo PHP_VERSION_ID;')"; \
     case "$VERSION" in ''|*[!0-9]*) echo "Not a PHP version: $VERSION" >&2; exit 1;; esac; \
     if [ "$VERSION" -ge 80600 ]; then \
-      echo 'opcache.jit=1054' > /usr/local/etc/php/conf.d/zz-bootgly.jit.ini; \
+      printf 'opcache.jit=1054\nopcache.jit_hot_func=48\nopcache.jit_hot_return=64\nopcache.jit_max_exit_counters=32768\n' > /usr/local/etc/php/conf.d/zz-bootgly.jit.ini; \
     fi
 # The runtime identity: the image runs as root (privileged ports, Auto-TLS) and the
 # servers demote their workers to this account — the scaffold names it, and a root
